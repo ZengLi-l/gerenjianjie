@@ -1,0 +1,33 @@
+#include<bits/stdc++.h> 
+using namespace std;
+#define MAXLEN 255
+typedef struct{
+	char ch[MAXLEN+1];
+	int length;
+}SString;
+	int Index_BF(SString S,SString T,int pos){
+		int i=pos;int j=1;
+		while(i<=S.length&&j<=T.length){
+			if(S.ch[i]==T.ch[i]){
+				++i;++j;
+			}
+			else{i=i-j+2;j=1;
+			}
+		}
+		if(j>T.length) 
+		return i-T.length;
+		else return 0;
+	int main(){
+		SString S,T;
+		scanf("%d",&S.length);
+		for(int i=1;i<=S.length;i++){
+			cin>>S.ch[i];
+		}
+		for(int i=1;i<=T.length;i++){
+			cin>>T.ch[i];
+		}
+		int result=Index_BF(int SString S,int SString T,int pos );
+		if(result==0)
+		printf("未找到");
+		else printf("%d",result);
+	    return 0;}
